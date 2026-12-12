@@ -1,6 +1,11 @@
 # Circle Rasterization & Geometric Conic Fitting (C++)
 
-Original C++11 solutions for **Problem 1** (Circle Rasterization), **Problem 2** (Best-Fit Circle), and **Extra Credit** (Best-Fit Ellipse), built on top of the provided GLUT/OpenGL `Canvas` skeleton with zero third-party dependencies.
+- **Candidate:** Navaneeth Raj (`NavaneethRaj05`)
+- **Development Environment:** Windows 10/11 (x64 host targeting 32-bit `Win32`), C++11
+- **Visual Studio Version:** Visual Studio 2013 (`PlatformToolset v120`, compatible with newer VS toolsets); also compiled and verified with 32-bit `i686-w64-mingw32-g++` (LLVM-MinGW 23.1.7)
+- **Required Dependencies:** Standard C++11 library + Windows OpenGL (`opengl32`, `glu32`, `winmm`) and the provided Win32 GLUT 3.7 SDK in `GLUT/` (`glut.h`, `glut32.lib`, `glut32.dll`). Zero external third-party libraries.
+
+Original C++11 solutions for **Problem 1** (Circle Rasterization), **Problem 2** (Best-Fit Circle), and **Extra Credit** (Best-Fit Ellipse), built on top of the provided GLUT/OpenGL `Canvas` skeleton.
 
 ---
 
@@ -11,6 +16,9 @@ Original C++11 solutions for **Problem 1** (Circle Rasterization), **Problem 2**
 ├── Assignment.sln              # Visual Studio solution (Core, Problem1, Problem2, ExtraCredit, Tests)
 ├── CMakeLists.txt              # Cross-platform CMake build (Windows / Linux / macOS)
 ├── README.md                   # Architecture, algorithms, and build/usage guide
+├── Documentation/
+│   ├── Algorithm_Explanation.md # Detailed mathematical derivation for Problems 1, 2 & Extra Credit
+│   └── Testing_Report.md        # Automated unit test & interactive verification report
 ├── GLUT/                       # Provided Win32 GLUT header, import library, and DLL
 ├── Core/                       # Shared C++11 geometry, linear algebra, and canvas modules
 │   ├── Point2D.h               # 2D vector primitives, grid coordinates, RGB palette
@@ -158,3 +166,20 @@ ctest --test-dir build --output-on-failure
 ./build/Problem2
 ./build/ExtraCredit
 ```
+
+---
+
+## Documentation & Testing
+
+- Full mathematical derivations and edge-case analysis: [Documentation/Algorithm_Explanation.md](Documentation/Algorithm_Explanation.md)
+- Unit test results (`524 checks, 0 failed`) and UI test matrix: [Documentation/Testing_Report.md](Documentation/Testing_Report.md)
+
+---
+
+## Known Limitations
+
+- **32-bit Windows Target (`Win32`)**: The provided `GLUT/glut32.lib` and `GLUT/glut32.dll` are 32-bit x86 binaries; Windows builds must target `Win32` / `i686` rather than `x64` unless replaced with a 64-bit FreeGLUT build.
+- **Underdetermined Point Sets**:
+  - Circle fitting requires at least 2 distinct points (3+ non-collinear for a unique circle); collinear inputs are rejected cleanly without drawing.
+  - General 5-DOF ellipse fitting requires at least 5 non-collinear points; for 2–4 points, `EllipseFitter` returns the minimum-eccentricity ellipse (the best-fit circle).
+  - Very short, noisy partial arcs on a discrete $20 \times 20$ lattice can admit high-eccentricity geometric solutions; aspect ratio is bounded to `50:1` for numerical stability.
