@@ -1,0 +1,27 @@
+# Build outputs
+build/
+build_verify/
+Debug/
+Release/
+x64/
+Win32/
+.vs/
+*.tlog
+*.obj
+*.o
+*.pdb
+*.ilk
+*.idb
+*.ipch
+*.sdf
+*.opensdf
+*.suo
+*.user
+*.exe
+
+# Keep GLUT/glut32.lib and GLUT/glut32.dll tracked
+!GLUT/*.lib
+!GLUT/*.dll
+
+# Original assignment archive
+Assignment.zip
